@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ATSKeygen/ATSKeygen.csproj" />
+  <Project Path="ATSLicenseClient/ATSLicenseClient.csproj" />
+</Solution>

@@ -1,0 +1,168 @@
+﻿<Page
+  x:Class="ATSKeygen.Views.Pages.ClientsPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="ClientsPage"
+  d:DesignHeight="600"
+  d:DesignWidth="960"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d">
+
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="16" />
+      <ColumnDefinition Width="320" />
+    </Grid.ColumnDefinitions>
+
+    <!--  Left: client list  -->
+    <Grid Grid.Column="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <StackPanel
+        Grid.Row="0"
+        Margin="0,0,0,8"
+        HorizontalAlignment="Left"
+        Orientation="Horizontal">
+        <ui:Button
+          Command="{Binding ViewModel.LoadClientsCommand, Mode=OneWay}"
+          Content="Refresh"
+          Icon="{ui:SymbolIcon ArrowClockwise24}" />
+        <ui:Button
+          Margin="8,0,0,0"
+          Command="{Binding ViewModel.StartNewClientCommand, Mode=OneWay}"
+          Content="New Client"
+          Icon="{ui:SymbolIcon Add24}" />
+      </StackPanel>
+
+      <DataGrid
+        Grid.Row="1"
+        AutoGenerateColumns="False"
+        CanUserAddRows="False"
+        CanUserDeleteRows="False"
+        IsReadOnly="True"
+        ItemsSource="{Binding ViewModel.Clients, Mode=OneWay}"
+        SelectedItem="{Binding ViewModel.SelectedClient, Mode=TwoWay}"
+        SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding Name}"
+            Header="Name" />
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding ContactPerson}"
+            Header="Contact" />
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding Email}"
+            Header="Email" />
+          <DataGridTextColumn
+            Width="120"
+            Binding="{Binding Phone}"
+            Header="Phone" />
+          <DataGridTextColumn
+            Width="100"
+            Binding="{Binding Country}"
+            Header="Country" />
+          <DataGridCheckBoxColumn
+            Width="70"
+            Binding="{Binding IsActive}"
+            Header="Active" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+
+    <!--  Right: edit form  -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+
+        <TextBlock
+          Margin="0,0,0,12"
+          FontSize="16"
+          FontWeight="SemiBold"
+          Text="Client Details" />
+
+        <TextBlock Margin="0,0,0,4" Text="Name *" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="Company or client name"
+          Text="{Binding ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Contact Person" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="Full name"
+          Text="{Binding ViewModel.ContactPerson, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Email" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="email@example.com"
+          Text="{Binding ViewModel.Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Phone" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="+1 555 000 0000"
+          Text="{Binding ViewModel.Phone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Country" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="Country"
+          Text="{Binding ViewModel.Country, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Notes" />
+        <ui:TextBox
+          Height="72"
+          Margin="0,0,0,10"
+          AcceptsReturn="True"
+          PlaceholderText="Optional notes"
+          Text="{Binding ViewModel.Notes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+          TextWrapping="Wrap"
+          VerticalScrollBarVisibility="Auto" />
+
+        <CheckBox
+          Margin="0,0,0,16"
+          Content="Active"
+          IsChecked="{Binding ViewModel.IsActive, Mode=TwoWay}" />
+
+        <StackPanel Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.CreateClientCommand, Mode=OneWay}"
+            Content="Create"
+            Icon="{ui:SymbolIcon Save24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.UpdateClientCommand, Mode=OneWay}"
+            Content="Update"
+            Icon="{ui:SymbolIcon Edit24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Appearance="Danger"
+            Command="{Binding ViewModel.DeleteClientCommand, Mode=OneWay}"
+            Content="Delete"
+            Icon="{ui:SymbolIcon Delete24}" />
+        </StackPanel>
+
+        <TextBlock
+          Margin="0,12,0,0"
+          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+          Text="{Binding ViewModel.StatusMessage, Mode=OneWay}"
+          TextWrapping="Wrap" />
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </Grid>
+</Page>

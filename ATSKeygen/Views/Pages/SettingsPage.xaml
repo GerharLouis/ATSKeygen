@@ -1,0 +1,193 @@
+﻿<Page
+  x:Class="ATSKeygen.Views.Pages.SettingsPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="SettingsPage"
+  d:DataContext="{d:DesignInstance local:SettingsPage,
+                                     IsDesignTimeCreatable=False}"
+  d:DesignHeight="450"
+  d:DesignWidth="800"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d"
+>
+  <StackPanel Margin="16">
+    <TextBlock FontSize="20" FontWeight="Medium" Text="Appearance" />
+    <StackPanel Margin="0,12,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+      <ui:SymbolIcon Symbol="WeatherMoon24" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center" />
+      <TextBlock VerticalAlignment="Center" Text="Dark Theme" FontWeight="SemiBold" />
+      <TextBlock Margin="8,0,0,0" VerticalAlignment="Center"
+                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                 Text="— always active" />
+    </StackPanel>
+
+    <Separator Margin="0,20,0,20" />
+
+    <TextBlock FontSize="20" FontWeight="Medium" Text="License Signing Key" />
+    <TextBlock
+      Margin="0,8,0,12"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="Export your public key and distribute it with ATSLicenseClient. Buyers verify licenses using the public key only — your private key never leaves this machine." />
+
+    <TextBlock
+      Margin="0,0,0,8"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="{Binding ViewModel.SigningKeyStatus, Mode=OneWay}"
+      TextWrapping="Wrap" />
+
+    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+      <ui:Button
+        Command="{Binding ViewModel.ExportPublicKeyCommand, Mode=OneWay}"
+        Content="Export Public Key"
+        Icon="{ui:SymbolIcon ArrowExportLtr24}"
+        ToolTip="Save license_public_ec.pem — send this file to your buyers with ATSLicenseClient.dll" />
+    </StackPanel>
+
+    <TextBlock
+      Margin="0,6,0,0"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="{Binding ViewModel.SigningKeyStatusMessage, Mode=OneWay}"
+      TextWrapping="Wrap" />
+
+    <Separator Margin="0,20,0,20" />
+
+    <TextBlock FontSize="20" FontWeight="Medium" Text="Database Maintenance" />
+    <TextBlock
+      Margin="0,8,0,12"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="Create a backup of the database or restore from a previous backup." />
+    <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+      <ui:Button
+        Command="{Binding ViewModel.BackupDatabaseCommand, Mode=OneWay}"
+        Content="Backup"
+        Icon="{ui:SymbolIcon ArrowUpload24}" />
+      <ui:Button
+        Margin="8,0,0,0"
+        Appearance="Secondary"
+        Command="{Binding ViewModel.RestoreDatabaseCommand, Mode=OneWay}"
+        Content="Restore"
+        Icon="{ui:SymbolIcon ArrowDownload24}" />
+    </StackPanel>
+    <TextBlock
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="{Binding ViewModel.StatusMessage, Mode=OneWay}"
+      TextWrapping="Wrap" />
+
+    <Separator Margin="0,20,0,20" />
+
+    <TextBlock FontSize="20" FontWeight="Medium" Text="PIN Lock" />
+    <TextBlock
+      Margin="0,8,0,12"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="Require a PIN at startup. If enabled, the PIN window appears before the app loads." />
+
+    <StackPanel Margin="0,0,0,12">
+      <TextBlock Margin="0,0,0,4" Text="New PIN" />
+      <ui:TextBox
+        Text="{Binding ViewModel.NewPin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        PlaceholderText="4-8 digits" />
+
+      <TextBlock Margin="0,8,0,4" Text="Confirm PIN" />
+      <ui:TextBox
+        Text="{Binding ViewModel.ConfirmPin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+        PlaceholderText="Re-enter PIN" />
+
+      <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+        <ui:Button
+          Command="{Binding ViewModel.SetPinCommand, Mode=OneWay}"
+          Content="Set PIN"
+          Icon="{ui:SymbolIcon LockClosed24}" />
+        <ui:Button
+          Margin="8,0,0,0"
+          Appearance="Secondary"
+          Command="{Binding ViewModel.ClearPinCommand, Mode=OneWay}"
+          Content="Clear PIN"
+          Icon="{ui:SymbolIcon Delete24}" />
+      </StackPanel>
+
+      <TextBlock
+        Margin="0,8,0,0"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        TextWrapping="Wrap">
+        <Run Text="Status: " />
+        <Run Text="{Binding ViewModel.PinEnabled, Mode=OneWay}" />
+      </TextBlock>
+      <TextBlock
+        Margin="0,4,0,0"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        Text="{Binding ViewModel.PinStatusMessage, Mode=OneWay}"
+        TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Separator Margin="0,20,0,20" />
+
+    <TextBlock FontSize="20" FontWeight="Medium" Text="Email Delivery" />
+    <TextBlock
+      Margin="0,8,0,12"
+      Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+      Text="Configure SMTP to send license emails. Required for 'Send by Email'." />
+
+    <StackPanel Margin="0,0,0,12">
+      <TextBlock Margin="0,0,0,4" Text="SMTP Host *" />
+      <ui:TextBox
+        Text="{Binding ViewModel.SmtpHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+      <TextBlock Margin="0,8,0,4" Text="Port" />
+      <ui:NumberBox
+        Minimum="1"
+        Maximum="65535"
+        Value="{Binding ViewModel.SmtpPort, Mode=TwoWay}" />
+
+      <TextBlock Margin="0,8,0,4" Text="Username" />
+      <ui:TextBox
+        Text="{Binding ViewModel.SmtpUser, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+      <TextBlock Margin="0,8,0,4" Text="Password" />
+      <ui:TextBox
+        Text="{Binding ViewModel.SmtpPassword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+      <TextBlock Margin="0,8,0,4" Text="From Address *" />
+      <ui:TextBox
+        Text="{Binding ViewModel.SmtpFromAddress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+      <TextBlock Margin="0,8,0,4" Text="From Name" />
+      <ui:TextBox
+        Text="{Binding ViewModel.SmtpFromName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+      <StackPanel Margin="0,8,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+        <ui:ToggleSwitch
+          Content="Use SSL"
+          IsChecked="{Binding ViewModel.SmtpUseSsl, Mode=TwoWay}" />
+      </StackPanel>
+
+      <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
+        <ui:Button
+          Command="{Binding ViewModel.SaveEmailSettingsCommand, Mode=OneWay}"
+          Content="Save"
+          Icon="{ui:SymbolIcon Save24}" />
+        <ui:Button
+          Margin="8,0,0,0"
+          Appearance="Secondary"
+          Command="{Binding ViewModel.SendTestEmailCommand, Mode=OneWay}"
+          Content="Send Test"
+          Icon="{ui:SymbolIcon Send24}" />
+      </StackPanel>
+
+      <TextBlock
+        Margin="0,8,0,0"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        Text="{Binding ViewModel.EmailStatusMessage, Mode=OneWay}"
+        TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Separator Margin="0,20,0,20" />
+
+    <TextBlock FontSize="20" FontWeight="Medium" Text="About ATSKeygen" />
+    <TextBlock Margin="0,12,0,0" Text="{Binding ViewModel.AppVersion, Mode=OneWay}" />
+  </StackPanel>
+</Page>

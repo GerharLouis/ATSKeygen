@@ -1,0 +1,234 @@
+<Page
+  x:Class="ATSKeygen.Views.Pages.HelpPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="HelpPage"
+  d:DesignHeight="700"
+  d:DesignWidth="800"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d">
+
+  <ScrollViewer Padding="32,16,32,32" VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="700">
+
+      <!--  Page title  -->
+      <TextBlock
+        Margin="0,0,0,4"
+        FontSize="24"
+        FontWeight="Bold"
+        Text="Help &amp; Instructions" />
+      <TextBlock
+        Margin="0,0,0,28"
+        FontSize="13"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        Text="A guide to all features in ATS Keygen" />
+
+      <!--  Dashboard  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="Home24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="Dashboard" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="The Dashboard gives you a real-time overview of your entire database at a glance."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Stat cards display Total Licenses, Total Clients, Total Products and keys expiring within 30 days." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Recent Licenses lists the 5 most recently generated keys." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Expiring Soon lists keys that expire within the next 30 days, ordered by date." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Click Refresh to reload all data manually." TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!--  Clients  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="ContactCard24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="Clients" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Manage the companies or individuals you issue licenses to."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Add — Fill in Name (required), Contact Person, Email, Phone, Country and Notes, then click Create." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Edit — Select a row in the list; the form populates automatically. Modify fields and click Update." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Delete — Select a client and click Delete. This does not remove associated licenses." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  New — Clears the form so you can enter a new client without selecting an existing one." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Active checkbox — Inactive clients are kept for historical reference but excluded from dropdowns." TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!--  Products  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="Box24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="Products" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Define the software products that licenses are issued for."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Name (required) — The product identifier embedded in every generated key." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Version — Optional version string for display purposes." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  SKU — Internal stock-keeping reference." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  License Type — e.g. perpetual, subscription, trial." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Max Users — Default concurrent-user limit applied when generating a license." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Grace Days — Number of days a license remains usable after expiry before being rejected." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Add / Edit / Delete follow the same pattern as Clients." TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!--  Licenses  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="Key24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="Licenses" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Generate, manage and distribute cryptographically signed license keys."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" FontWeight="SemiBold" Text="Generating a key" />
+          <TextBlock Margin="0,2" Text="  1. Select or type a Client name (required)." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="  2. Select or type a Product name (required)." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="  3. Enter the Expiry Date in yyyy-MM-dd format (required)." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="  4. Set Max Users (minimum 1)." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="  5. Enter the HWID — defaults to your own machine. For a client's machine, ask them to run the app and copy their HWID." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="  6. Click Generate. The key is saved to the database and appears in the list." TextWrapping="Wrap" />
+          <TextBlock Margin="0,8,0,2" FontWeight="SemiBold" Text="Actions on a selected license" />
+          <TextBlock Margin="0,2" Text="•  Verify — Validates signature, expiry and hardware match against the current machine. Fails on a different machine by design." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Copy Key — Copies the raw license token to the clipboard." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Export Key — Saves the token to a .lic or .txt file via a Save dialog. Share this file with the client." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Delete — Permanently removes the license record from the database." TextWrapping="Wrap" />
+          <TextBlock Margin="0,8,0,2" FontWeight="SemiBold" Text="Search" />
+          <TextBlock Margin="0,2" Text="•  Type in the search box and press Search to filter by client name, product, key token or HWID. Clear the box and search again to show all." TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!--  Settings  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="Settings24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="Settings" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Application appearance preferences."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Theme — Switch between Light and Dark mode. Your choice is saved automatically and restored the next time you launch the app." TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!--  About / Database  -->
+      <Border
+        Margin="0,0,0,12"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+            <ui:SymbolIcon
+              Margin="0,0,10,0"
+              VerticalAlignment="Center"
+              FontSize="20"
+              Symbol="Info24" />
+            <TextBlock
+              VerticalAlignment="Center"
+              FontSize="15"
+              FontWeight="SemiBold"
+              Text="About &amp; Database Maintenance" />
+          </StackPanel>
+          <TextBlock
+            Margin="0,0,0,8"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Copyright information and database backup tools."
+            TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Backup — Creates a full copy of the SQLite database file. Choose a destination via the Save dialog. Recommended before any major changes." TextWrapping="Wrap" />
+          <TextBlock Margin="0,2" Text="•  Restore — Replaces the current database with a previously saved backup. After restoring, navigate away from the current page and back to reload the data." TextWrapping="Wrap" />
+          <TextBlock
+            Margin="0,10,0,0"
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="The database file (licenses.db) is stored in the application folder. Back it up regularly."
+            TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</Page>

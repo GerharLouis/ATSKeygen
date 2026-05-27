@@ -1,0 +1,72 @@
+<?xml version='1.0'?>
+<Obfuscator>
+
+  <!--
+    Input/output: same folder. Obfuscated assembly replaces the original in-place.
+    Build workflow:
+      1. dotnet build -c Release          (Obfuscar runs automatically via MSBuild)
+      2. dotnet publish -c Release /p:PublishProfile=WinRelease /p:NoBuild=true
+  -->
+  <Var name="InPath"           value="bin\Release\net10.0-windows" />
+  <Var name="OutPath"          value="bin\Obfuscated" />
+
+  <Var name="KeepPublicApi"    value="false" />
+  <Var name="HideStrings"      value="true" />
+  <Var name="UseUnicodeNames"  value="true" />
+
+  <!-- Properties and events use string names for MVVM bindings - do NOT rename -->
+  <Var name="RenameProperties" value="false" />
+  <Var name="RenameEvents"     value="false" />
+  <Var name="RenameFields"     value="true" />
+
+  <!-- Symbol map saved here for crash-report lookups -->
+  <Var name="LogFile"          value="obfuscar_mapping.xml" />
+
+  <!-- .NET 10 shared runtime folders so Mono.Cecil can resolve WPF + BCL assemblies -->
+  <Var name="ExtraFrameworkFolders"
+       value="C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.4;C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.4" />
+
+  <Module file="$(InPath)\ATSKeygen.dll">
+
+    <!-- SKIP: WPF Views - XAML parser resolves types and members by name at runtime -->
+    <SkipNamespace name="ATSKeygen.Views" />
+
+    <!--
+      SKIP: ViewModels - CommunityToolkit.Mvvm [ObservableProperty] generates
+      INotifyPropertyChanged events using string property names. Renaming breaks
+      all XAML Binding expressions.
+    -->
+    <SkipNamespace name="ATSKeygen.ViewModels" />
+
+    <!--
+      SKIP: EF Core Models - column mapping and navigation properties are resolved
+      by reflection at runtime. Renaming breaks all database queries.
+    -->
+    <SkipNamespace name="ATSKeygen.Models" />
+    <SkipNamespace name="ATSKeygen.Data" />
+
+    <!-- SKIP: Resources - string lookup keys must stay stable -->
+    <SkipNamespace name="ATSKeygen.Resources" />
+
+    <!--
+      SKIP: App entry point and non-sensitive services registered in the DI
+      container by concrete type. Public surface must stay intact for host resolution.
+    -->
+    <SkipType name="ATSKeygen.App" />
+    <SkipType name="ATSKeygen.Services.ApplicationHostService" />
+    <SkipType name="ATSKeygen.Services.LicenseStoreService" />
+    <SkipType name="ATSKeygen.Services.LicenseRow" />
+    <SkipType name="ATSKeygen.Services.SmtpSettings" />
+    <SkipType name="ATSKeygen.Services.SmtpSettingsService" />
+    <SkipType name="ATSKeygen.Services.EmailService" />
+
+    <!--
+      OBFUSCATED (no skip entry):
+        ATSKeygen.Services.LicenseKeyService         - ECDSA key generation and signing
+        ATSKeygen.Services.LicenseVerificationResult - verification logic
+        ATSKeygen.Services.PinService                - PIN hashing and storage
+    -->
+
+  </Module>
+
+</Obfuscator>

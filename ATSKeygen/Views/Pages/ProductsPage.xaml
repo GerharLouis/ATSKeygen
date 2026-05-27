@@ -1,0 +1,178 @@
+﻿<Page
+  x:Class="ATSKeygen.Views.Pages.ProductsPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="ProductsPage"
+  d:DesignHeight="600"
+  d:DesignWidth="960"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d">
+
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="16" />
+      <ColumnDefinition Width="320" />
+    </Grid.ColumnDefinitions>
+
+    <!--  Left: product list  -->
+    <Grid Grid.Column="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <StackPanel
+        Grid.Row="0"
+        Margin="0,0,0,8"
+        HorizontalAlignment="Left"
+        Orientation="Horizontal">
+        <ui:Button
+          Command="{Binding ViewModel.LoadProductsCommand, Mode=OneWay}"
+          Content="Refresh"
+          Icon="{ui:SymbolIcon ArrowClockwise24}" />
+        <ui:Button
+          Margin="8,0,0,0"
+          Command="{Binding ViewModel.StartNewProductCommand, Mode=OneWay}"
+          Content="New Product"
+          Icon="{ui:SymbolIcon Add24}" />
+      </StackPanel>
+
+      <DataGrid
+        Grid.Row="1"
+        AutoGenerateColumns="False"
+        CanUserAddRows="False"
+        CanUserDeleteRows="False"
+        IsReadOnly="True"
+        ItemsSource="{Binding ViewModel.Products, Mode=OneWay}"
+        SelectedItem="{Binding ViewModel.SelectedProduct, Mode=TwoWay}"
+        SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding Name}"
+            Header="Name" />
+          <DataGridTextColumn
+            Width="80"
+            Binding="{Binding ProductVersion}"
+            Header="Version" />
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding Sku}"
+            Header="SKU" />
+          <DataGridTextColumn
+            Width="100"
+            Binding="{Binding LicenseType}"
+            Header="License Type" />
+          <DataGridTextColumn
+            Width="70"
+            Binding="{Binding MaxUsersDefault}"
+            Header="Max Users" />
+          <DataGridTextColumn
+            Width="70"
+            Binding="{Binding GraceDays}"
+            Header="Grace Days" />
+          <DataGridCheckBoxColumn
+            Width="60"
+            Binding="{Binding IsActive}"
+            Header="Active" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+
+    <!--  Right: edit form  -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+
+        <TextBlock
+          Margin="0,0,0,12"
+          FontSize="16"
+          FontWeight="SemiBold"
+          Text="Product Details" />
+
+        <TextBlock Margin="0,0,0,4" Text="Name *" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="Product name"
+          Text="{Binding ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Version" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="e.g. 1.0.0"
+          Text="{Binding ViewModel.ProductVersion, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="SKU" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="Stock keeping unit"
+          Text="{Binding ViewModel.Sku, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="License Type" />
+        <ui:TextBox
+          Margin="0,0,0,10"
+          PlaceholderText="e.g. perpetual"
+          Text="{Binding ViewModel.LicenseType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Max Users" />
+        <ui:NumberBox
+          Margin="0,0,0,10"
+          Minimum="1"
+          Value="{Binding ViewModel.MaxUsersDefault, Mode=TwoWay}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Grace Days" />
+        <ui:NumberBox
+          Margin="0,0,0,10"
+          Minimum="0"
+          Value="{Binding ViewModel.GraceDays, Mode=TwoWay}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Description" />
+        <ui:TextBox
+          Height="72"
+          Margin="0,0,0,10"
+          AcceptsReturn="True"
+          PlaceholderText="Optional description"
+          Text="{Binding ViewModel.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+          TextWrapping="Wrap"
+          VerticalScrollBarVisibility="Auto" />
+
+        <CheckBox
+          Margin="0,0,0,16"
+          Content="Active"
+          IsChecked="{Binding ViewModel.IsActive, Mode=TwoWay}" />
+
+        <StackPanel Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.CreateProductCommand, Mode=OneWay}"
+            Content="Create"
+            Icon="{ui:SymbolIcon Save24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.UpdateProductCommand, Mode=OneWay}"
+            Content="Update"
+            Icon="{ui:SymbolIcon Edit24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Appearance="Danger"
+            Command="{Binding ViewModel.DeleteProductCommand, Mode=OneWay}"
+            Content="Delete"
+            Icon="{ui:SymbolIcon Delete24}" />
+        </StackPanel>
+
+        <TextBlock
+          Margin="0,12,0,0"
+          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+          Text="{Binding ViewModel.StatusMessage, Mode=OneWay}"
+          TextWrapping="Wrap" />
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </Grid>
+</Page>

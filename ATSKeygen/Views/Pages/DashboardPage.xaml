@@ -1,0 +1,224 @@
+﻿<Page
+  x:Class="ATSKeygen.Views.Pages.DashboardPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="DashboardPage"
+  d:DesignHeight="600"
+  d:DesignWidth="1100"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d">
+
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="16" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!--  Stat cards  -->
+    <UniformGrid Grid.Row="0" Columns="4">
+
+      <Border
+        Margin="0,0,8,0"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <ui:SymbolIcon
+            Margin="0,0,0,12"
+            HorizontalAlignment="Left"
+            FontSize="28"
+            Symbol="Key24" />
+          <TextBlock
+            Margin="0,0,0,4"
+            FontSize="36"
+            FontWeight="Bold"
+            Text="{Binding ViewModel.TotalLicenses, Mode=OneWay}" />
+          <TextBlock
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Total Licenses" />
+        </StackPanel>
+      </Border>
+
+      <Border
+        Margin="0,0,8,0"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <ui:SymbolIcon
+            Margin="0,0,0,12"
+            HorizontalAlignment="Left"
+            FontSize="28"
+            Symbol="ContactCard24" />
+          <TextBlock
+            Margin="0,0,0,4"
+            FontSize="36"
+            FontWeight="Bold"
+            Text="{Binding ViewModel.TotalClients, Mode=OneWay}" />
+          <TextBlock
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Total Clients" />
+        </StackPanel>
+      </Border>
+
+      <Border
+        Margin="0,0,8,0"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <ui:SymbolIcon
+            Margin="0,0,0,12"
+            HorizontalAlignment="Left"
+            FontSize="28"
+            Symbol="Box24" />
+          <TextBlock
+            Margin="0,0,0,4"
+            FontSize="36"
+            FontWeight="Bold"
+            Text="{Binding ViewModel.TotalProducts, Mode=OneWay}" />
+          <TextBlock
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Total Products" />
+        </StackPanel>
+      </Border>
+
+      <Border
+        Margin="0"
+        Padding="20"
+        Background="{DynamicResource ControlFillColorDefaultBrush}"
+        CornerRadius="8">
+        <StackPanel>
+          <ui:SymbolIcon
+            Margin="0,0,0,12"
+            HorizontalAlignment="Left"
+            FontSize="28"
+            Symbol="Warning24" />
+          <TextBlock
+            Margin="0,0,0,4"
+            FontSize="36"
+            FontWeight="Bold"
+            Text="{Binding ViewModel.ExpiringCount, Mode=OneWay}" />
+          <TextBlock
+            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+            Text="Expiring in 30 Days" />
+        </StackPanel>
+      </Border>
+
+    </UniformGrid>
+
+    <!--  Bottom: Recent licenses + Expiring soon  -->
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!--  Recent Licenses  -->
+      <Grid Grid.Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+          Grid.Row="0"
+          Margin="0,0,0,8"
+          Orientation="Horizontal">
+          <TextBlock
+            VerticalAlignment="Center"
+            FontSize="14"
+            FontWeight="SemiBold"
+            Text="Recent Licenses" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.RefreshCommand, Mode=OneWay}"
+            Content="Refresh"
+            Icon="{ui:SymbolIcon ArrowClockwise24}" />
+        </StackPanel>
+
+        <DataGrid
+          Grid.Row="1"
+          AutoGenerateColumns="False"
+          CanUserAddRows="False"
+          CanUserDeleteRows="False"
+          IsReadOnly="True"
+          ItemsSource="{Binding ViewModel.RecentLicenses, Mode=OneWay}">
+          <DataGrid.Columns>
+            <DataGridTextColumn
+              Width="*"
+              Binding="{Binding ClientName}"
+              Header="Client" />
+            <DataGridTextColumn
+              Width="*"
+              Binding="{Binding Product}"
+              Header="Product" />
+            <DataGridTextColumn
+              Width="90"
+              Binding="{Binding ExpiryDate}"
+              Header="Expiry" />
+            <DataGridTextColumn
+              Width="70"
+              Binding="{Binding MaxUsers}"
+              Header="Users" />
+            <DataGridTextColumn
+              Width="100"
+              Binding="{Binding DateGenerated}"
+              Header="Generated" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+
+      <!--  Expiring Soon  -->
+      <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+          Grid.Row="0"
+          Margin="0,0,0,8"
+          FontSize="14"
+          FontWeight="SemiBold"
+          Text="Expiring Soon (next 30 days)" />
+
+        <DataGrid
+          Grid.Row="1"
+          AutoGenerateColumns="False"
+          CanUserAddRows="False"
+          CanUserDeleteRows="False"
+          IsReadOnly="True"
+          ItemsSource="{Binding ViewModel.ExpiringSoon, Mode=OneWay}">
+          <DataGrid.Columns>
+            <DataGridTextColumn
+              Width="*"
+              Binding="{Binding ClientName}"
+              Header="Client" />
+            <DataGridTextColumn
+              Width="*"
+              Binding="{Binding Product}"
+              Header="Product" />
+            <DataGridTextColumn
+              Width="90"
+              Binding="{Binding ExpiryDate}"
+              Header="Expiry" />
+            <DataGridTextColumn
+              Width="70"
+              Binding="{Binding MaxUsers}"
+              Header="Users" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Grid>
+
+  </Grid>
+</Page>

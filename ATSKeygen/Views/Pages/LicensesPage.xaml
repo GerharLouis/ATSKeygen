@@ -1,0 +1,232 @@
+﻿<Page
+  x:Class="ATSKeygen.Views.Pages.LicensesPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:local="clr-namespace:ATSKeygen.Views.Pages"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+  Title="LicensesPage"
+  d:DesignHeight="600"
+  d:DesignWidth="1100"
+  ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+  ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+  mc:Ignorable="d">
+
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="16" />
+      <ColumnDefinition Width="320" />
+    </Grid.ColumnDefinitions>
+
+    <!--  Left: license list  -->
+    <Grid Grid.Column="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Grid Grid.Row="0" Margin="0,0,0,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.LoadLicensesCommand, Mode=OneWay}"
+            Content="Refresh"
+            Icon="{ui:SymbolIcon ArrowClockwise24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.StartNewLicenseCommand, Mode=OneWay}"
+            Content="New"
+            Icon="{ui:SymbolIcon Add24}" />
+        </StackPanel>
+
+        <ui:TextBox
+          Grid.Column="1"
+          Margin="8,0"
+          PlaceholderText="Search by client, product, key, HWID…"
+          Text="{Binding ViewModel.SearchTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <ui:Button
+          Grid.Column="2"
+          Command="{Binding ViewModel.SearchCommand, Mode=OneWay}"
+          Content="Search"
+          Icon="{ui:SymbolIcon Search24}" />
+      </Grid>
+
+      <DataGrid
+        Grid.Row="1"
+        AutoGenerateColumns="False"
+        CanUserAddRows="False"
+        CanUserDeleteRows="False"
+        IsReadOnly="True"
+        ItemsSource="{Binding ViewModel.Licenses, Mode=OneWay}"
+        SelectedItem="{Binding ViewModel.SelectedLicense, Mode=TwoWay}"
+        SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding ClientName}"
+            Header="Client" />
+          <DataGridTextColumn
+            Width="*"
+            Binding="{Binding Product}"
+            Header="Product" />
+          <DataGridTemplateColumn Width="180" Header="License Key">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock
+                  Text="{Binding LicenseKey}"
+                  TextTrimming="CharacterEllipsis"
+                  ToolTip="{Binding LicenseKey}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn
+            Width="90"
+            Binding="{Binding ExpiryDate}"
+            Header="Expiry" />
+          <DataGridTemplateColumn Width="110" Header="Status">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding ExpiryStatusLabel}">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Foreground" Value="#8CCB8C" />
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding ExpiryStatus}" Value="ExpiringSoon">
+                          <Setter Property="Foreground" Value="#F5C06A" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ExpiryStatus}" Value="Expired">
+                          <Setter Property="Foreground" Value="#F28B82" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn
+            Width="70"
+            Binding="{Binding MaxUsers}"
+            Header="Max Users" />
+          <DataGridTextColumn
+            Width="100"
+            Binding="{Binding DateGenerated}"
+            Header="Generated" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+
+    <!--  Right: form  -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+
+        <TextBlock
+          Margin="0,0,0,12"
+          FontSize="16"
+          FontWeight="SemiBold"
+          Text="Generate License" />
+
+        <TextBlock Margin="0,0,0,4" Text="Client *" />
+        <ComboBox
+          Margin="0,0,0,10"
+          IsEditable="True"
+          ItemsSource="{Binding ViewModel.ClientNames, Mode=OneWay}"
+          Text="{Binding ViewModel.SelectedClientName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Product *" />
+        <ComboBox
+          Margin="0,0,0,10"
+          IsEditable="True"
+          ItemsSource="{Binding ViewModel.ProductNames, Mode=OneWay}"
+          Text="{Binding ViewModel.SelectedProductName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Margin="0,0,0,4" Text="Expiry Date *" />
+        <DatePicker
+          Margin="0,0,0,10"
+          SelectedDate="{Binding ViewModel.ExpiryDateDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+          SelectedDateFormat="Short" />
+
+        <TextBlock Margin="0,0,0,4" Text="Max Users" />
+        <ui:NumberBox
+          Margin="0,0,0,10"
+          Minimum="1"
+          Value="{Binding ViewModel.MaxUsers, Mode=TwoWay}" />
+
+        <TextBlock Margin="0,0,0,4" Text="HWID" />
+        <ui:TextBox
+          Margin="0,0,0,16"
+          PlaceholderText="Hardware ID"
+          Text="{Binding ViewModel.Hwid, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.GenerateLicenseCommand, Mode=OneWay}"
+            Content="Generate"
+            Icon="{ui:SymbolIcon Save24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Appearance="Danger"
+            Command="{Binding ViewModel.DeleteLicenseCommand, Mode=OneWay}"
+            Content="Delete"
+            Icon="{ui:SymbolIcon Delete24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.RenewLicenseCommand, Mode=OneWay}"
+            Content="Renew"
+            Icon="{ui:SymbolIcon ArrowSync24}"
+            ToolTip="Renew the selected license with the current expiry date and max users" />
+        </StackPanel>
+
+        <Separator Margin="0,0,0,12" />
+
+        <StackPanel Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.VerifyLicenseCommand, Mode=OneWay}"
+            Content="Verify"
+            Icon="{ui:SymbolIcon ShieldCheckmark24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.CopyKeyCommand, Mode=OneWay}"
+            Content="Copy Key"
+            Icon="{ui:SymbolIcon Copy24}" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.ExportKeyCommand, Mode=OneWay}"
+            Content="Export Key"
+            Icon="{ui:SymbolIcon ArrowExportLtr24}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+          <ui:Button
+            Command="{Binding ViewModel.ExportToCsvCommand, Mode=OneWay}"
+            Content="Export CSV"
+            Icon="{ui:SymbolIcon ArrowDownload24}"
+            ToolTip="Export all loaded licenses to a CSV file" />
+          <ui:Button
+            Margin="8,0,0,0"
+            Command="{Binding ViewModel.SendByEmailCommand, Mode=OneWay}"
+            Content="Send by Email"
+            Icon="{ui:SymbolIcon Send24}"
+            ToolTip="Send the selected license key to the client's registered email address" />
+        </StackPanel>
+
+        <TextBlock
+          Margin="0,12,0,0"
+          Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+          Text="{Binding ViewModel.StatusMessage, Mode=OneWay}"
+          TextWrapping="Wrap" />
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </Grid>
+</Page>
